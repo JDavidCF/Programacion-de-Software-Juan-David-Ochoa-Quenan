@@ -1,0 +1,1165 @@
+/*
+  ================================================================
+  styles.css
+  ================================================================
+  Este archivo controla la apariencia visual de la hoja de vida digital.
+
+  Aquí se definen:
+  - Colores.
+  - Tipografía.
+  - Espaciados.
+  - Tarjetas.
+  - Botones.
+  - Diseño responsive.
+  - Modo oscuro.
+  - Estilos para impresión.
+*/
+
+/*
+  ================================================================
+  1. VARIABLES CSS / TOKENS DE DISEÑO
+  ================================================================
+  Las variables CSS permiten cambiar la identidad visual desde un solo lugar.
+  Por ejemplo, si cambias --color-primary, cambiarán botones, enlaces y detalles.
+*/
+:root {
+  /*
+    :root representa el elemento raiz del documento, normalmente <html>.
+    Aqui se guardan variables CSS globales. Una variable empieza con -- y
+    luego se usa con var(--nombre-variable). Esto evita repetir valores.
+  */
+  /* Colores principales de la marca personal. */
+  --color-primary: #2563eb;
+  /* Color principal para botones, enlaces activos y detalles importantes. */
+  --color-primary-dark: #0645f3;
+  /* Version mas oscura del color principal, usada por ejemplo en hover. */
+  --color-accent: #f91616;
+  /* Color secundario de acento para degradados y elementos destacados. */
+
+  /* Colores de fondo y superficies. */
+  --color-bg: #7daddd;
+  /* Fondo general de la pagina. */
+  --color-surface: #92d0db;
+  /* Fondo de tarjetas, formularios y bloques elevados. */
+  --color-soft: #e0e7ff;
+  /* Color suave para etiquetas, barras y fondos secundarios. */
+
+  /* Colores de texto. */
+  --color-text: #0f172a;
+  /* Color principal del texto. */
+  --color-muted: #475569;
+  /* Color de texto secundario, usado para descripciones. */
+
+  /* Bordes y sombras. */
+  --color-border: #72aefc;
+  /* Color comun para bordes de tarjetas, inputs y separadores. */
+  --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.12);
+  /* Sombra grande y suave para elementos principales. */
+  --shadow-card: 0 10px 28px rgba(15, 23, 42, 0.08);
+  /* Sombra mas pequena para tarjetas internas. */
+
+  /* Tipografía y medidas globales. */
+  --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Pila de fuentes del sistema para que cargue rapido y se vea nativa. */
+  --max-width: 1180px;
+  /* Ancho maximo del contenido central. */
+  --radius-sm: 12px;
+  /* Radio pequeno para bordes redondeados. */
+  --radius-md: 20px;
+  /* Radio medio para tarjetas. */
+  --radius-lg: 32px;
+  /* Radio grande para elementos visuales principales. */
+
+  /* Altura aproximada del header para compensar enlaces internos. */
+  --header-height: 76px;
+  /* Se usa en el header y en calculos de scroll/anclas. */
+}
+
+/*
+  Modo oscuro.
+  JavaScript agregará la clase .dark-theme al body.
+  Al cambiar estas variables, toda la página cambia de tema.
+*/
+body.dark-theme {
+  /*
+    Este selector se activa cuando el body tiene la clase dark-theme.
+    JavaScript agrega o quita esa clase. Al redefinir variables aqui,
+    todos los estilos que usan var() cambian automaticamente a modo oscuro.
+  */
+  --color-bg: #020617;
+  --color-surface: #0f172a;
+  --color-soft: #1e293b;
+  --color-text: #e2e8f0;
+  --color-muted: #94a3b8;
+  --color-border: #243244;
+  --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.28);
+}
+
+/*
+  Reset básico.
+  box-sizing: border-box hace que padding y border no aumenten el ancho total.
+*/
+*,
+*::before,
+*::after {
+  /*
+    El selector * afecta a todos los elementos.
+    *::before y *::after incluyen los pseudo-elementos decorativos.
+  */
+  box-sizing: border-box;
+  /*
+    border-box hace que width y height incluyan contenido, padding y borde.
+    Esto vuelve mas predecible el tamano real de cada caja.
+  */
+}
+
+/* Scroll suave al hacer clic en enlaces internos. */
+html {
+  scroll-behavior: smooth;
+  /* Hace que los enlaces tipo #seccion bajen suavemente en lugar de saltar. */
+}
+
+/*
+  Estilos generales del body.
+  margin: 0 elimina el margen por defecto del navegador.
+*/
+body {
+  margin: 0;
+  /* Elimina el margen que los navegadores traen por defecto. */
+  font-family: var(--font-main);
+  /* Usa la variable de fuente definida en :root. */
+  color: var(--color-text);
+  /* Define el color base del texto para toda la pagina. */
+  background:
+    /*
+      background acepta varias capas separadas por comas.
+      Los radial-gradient crean luces suaves en las esquinas y la ultima capa
+      var(--color-bg) es el color base.
+    */
+    radial-gradient(circle at top left, rgba(37, 99, 235, 0.14), transparent 32rem),
+    radial-gradient(circle at top right, rgba(249, 115, 22, 0.12), transparent 28rem),
+    var(--color-bg);
+  line-height: 1.6;
+  /* Mejora la lectura aumentando la altura entre lineas. */
+}
+
+/* Mejora la navegación por anclas para que el header no tape los títulos. */
+section {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+  /*
+    scroll-margin-top deja espacio al navegar con anclas.
+    calc() permite sumar la altura del header con 1rem extra.
+  */
+}
+
+/* Estilo base de enlaces. */
+a {
+  color: var(--color-primary);
+  /* Los enlaces toman el color principal. */
+  text-decoration: none;
+  /* Quita el subrayado por defecto. */
+}
+
+a:hover {
+  text-decoration: underline;
+  /* :hover se aplica cuando el puntero esta encima del enlace. */
+}
+
+/* Las imágenes no deben desbordar su contenedor. */
+img {
+  display: block;
+  /* Evita pequenos espacios inferiores que aparecen en imagenes inline. */
+  max-width: 100%;
+  /* Impide que una imagen sea mas ancha que su contenedor. */
+}
+
+/* Contenedor reutilizable que limita el ancho del contenido. */
+.container {
+  width: min(100% - 2rem, var(--max-width));
+  /*
+    min() escoge el valor mas pequeno entre ambos.
+    Asi el contenedor usa casi todo el ancho en pantallas pequenas,
+    pero nunca supera --max-width en pantallas grandes.
+  */
+  margin-inline: auto;
+  /* Centra horizontalmente el contenedor usando margenes izquierdo y derecho automaticos. */
+}
+
+/*
+  Enlace de accesibilidad.
+  Normalmente está oculto, pero aparece cuando recibe foco con teclado.
+*/
+.skip-link {
+  /*
+    Enlace para saltar directo al contenido principal usando teclado.
+    Se oculta arriba de la pantalla hasta que recibe foco.
+  */
+  position: absolute;
+  /* Permite ubicarlo con left y top sin ocupar espacio normal en el layout. */
+  left: 1rem;
+  top: -100px;
+  /* Lo deja fuera de la vista mientras no tenga foco. */
+  z-index: 999;
+  /* Lo coloca por encima de casi todos los elementos cuando aparezca. */
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  /* :focus se activa al llegar con Tab; el enlace baja y se vuelve visible. */
+}
+
+/*
+  ================================================================
+  2. HEADER Y NAVEGACIÓN
+  ================================================================
+*/
+.site-header {
+  /* Encabezado fijo visualmente mientras se hace scroll por la pagina. */
+  position: sticky;
+  /* sticky mantiene el header pegado arriba cuando llega al borde superior. */
+  top: 0;
+  /* Define que se pegue al borde superior de la ventana. */
+  z-index: 100;
+  /* Asegura que el header quede por encima del contenido normal. */
+  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+  /*
+    color-mix() mezcla el color de fondo con transparencia.
+    Esto crea un header semitransparente que conserva el tema actual.
+  */
+  backdrop-filter: blur(16px);
+  /* Difumina lo que pasa detras del header, creando efecto vidrio. */
+  border-bottom: 1px solid var(--color-border);
+  /* Linea inferior para separar el header del contenido. */
+}
+
+.navbar {
+  min-height: var(--header-height);
+  /* Mantiene una altura minima consistente para la barra de navegacion. */
+  display: flex;
+  /* Flexbox acomoda marca, menu y botones en una misma fila. */
+  align-items: center;
+  /* Centra verticalmente los elementos del navbar. */
+  justify-content: space-between;
+  /* Empuja los grupos hacia extremos opuestos. */
+  gap: 1rem;
+  /* Espacio minimo entre elementos flex. */
+}
+
+.brand {
+  display: inline-flex;
+  /* inline-flex permite que el enlace se comporte como texto, pero con layout flex interno. */
+  align-items: center;
+  /* Centra avatar y texto verticalmente. */
+  gap: 0.75rem;
+  /* Espacio entre avatar y nombre de marca. */
+  color: var(--color-text);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  /* Junta un poco las letras para un aspecto mas compacto en textos grandes/negrita. */
+}
+
+.brand:hover {
+  text-decoration: none;
+  /* Evita que la marca se subraye al pasar el cursor. */
+}
+
+.brand-avatar {
+  width: 44px;
+  height: 44px;
+  /* width y height iguales crean una caja cuadrada para el avatar. */
+  display: grid;
+  /* Grid permite centrar el contenido facilmente. */
+  place-items: center;
+  /* Centra el contenido en horizontal y vertical. */
+  border-radius: 50%;
+  /* Convierte el cuadrado en circulo. */
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  /* linear-gradient crea el degradado diagonal entre color principal y acento. */
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.25);
+}
+
+.nav-menu {
+  display: flex;
+  /* En escritorio, los enlaces del menu se muestran en fila. */
+  align-items: center;
+  /* Alinea los enlaces verticalmente. */
+  gap: 1rem;
+  /* Separacion entre enlaces. */
+  padding: 0;
+  margin: 0;
+  /* Elimina espacios por defecto de las listas ul/ol. */
+  list-style: none;
+  /* Quita los puntos de la lista. */
+}
+
+.nav-menu a {
+  color: var(--color-muted);
+  /* Los enlaces inactivos usan un color secundario. */
+  font-weight: 750;
+  /* Aumenta el grosor del texto del menu. */
+  font-size: 0.95rem;
+  /* Tamano ligeramente menor al texto base. */
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+  /*
+    Esta regla aplica a enlaces con hover y a enlaces con clase active.
+    La clase active la agrega JavaScript segun la seccion visible.
+  */
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.menu-toggle,
+.theme-toggle {
+  /* Estilos compartidos para el boton de menu y el boton de tema. */
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  /* Cambia el cursor para indicar que son elementos clicables. */
+}
+
+.theme-toggle {
+  width: 42px;
+  height: 42px;
+  /* Boton cuadrado para que el border-radius genere un circulo. */
+  border-radius: 50%;
+  /* Hace circular el boton del tema. */
+  font-size: 1.1rem;
+  /* Tamano del icono de luna/sol. */
+}
+
+.menu-toggle {
+  display: none;
+  /* Se oculta en escritorio; aparece en media query para pantallas pequenas. */
+  width: 44px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+}
+
+.menu-toggle span {
+  /* Cada span dibuja una linea del icono hamburguesa. */
+  display: block;
+  /* Permite controlar ancho, alto y margen. */
+  width: 20px;
+  height: 2px;
+  /* Define el grosor y largo de cada linea. */
+  margin: 4px auto;
+  /* Separa las lineas y las centra horizontalmente. */
+  border-radius: 999px;
+  /* Redondea los extremos de cada linea. */
+  background: var(--color-text);
+}
+
+/*
+  ================================================================
+  3. BOTONES REUTILIZABLES
+  ================================================================
+*/
+.button {
+  /* Clase base reutilizable para enlaces o botones con apariencia de boton. */
+  display: inline-flex;
+  /* Permite centrar texto/iconos y mantener comportamiento en linea. */
+  align-items: center;
+  justify-content: center;
+  /* Centra el contenido del boton. */
+  min-height: 46px;
+  /* Altura minima comoda para tocar en movil. */
+  padding: 0.85rem 1.1rem;
+  /* Espacio interno vertical y horizontal. */
+  border: 1px solid transparent;
+  /* Borde transparente para que las variantes no cambien de tamano. */
+  border-radius: 999px;
+  /* Crea forma tipo pastilla. */
+  font: inherit;
+  /* Hereda la fuente del sitio. */
+  font-weight: 850;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+  /*
+    transition suaviza cambios de transform, sombra y fondo.
+    180ms es la duracion y ease es la curva de aceleracion.
+  */
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  /* Eleva visualmente el boton 2px al pasar el cursor. */
+  text-decoration: none;
+}
+
+.button.primary {
+  /* Variante principal, usada para la accion mas importante. */
+  background: var(--color-primary);
+  color: #ffffff;
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.25);
+}
+
+.button.primary:hover {
+  background: var(--color-primary-dark);
+  /* Oscurece el boton principal en hover para dar retroalimentacion. */
+}
+
+.button.secondary {
+  /* Variante secundaria con alto contraste usando color de texto como fondo. */
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.button.ghost {
+  /* Variante suave: fondo de tarjeta, borde visible y texto normal. */
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+/*
+  ================================================================
+  4. HERO
+  ================================================================
+*/
+.section {
+  padding: 4.5rem 0;
+  /* Espaciado vertical comun para separar cada seccion del sitio. */
+}
+
+.hero {
+  padding-top: 5.5rem;
+  /* Da mas aire arriba de la seccion principal. */
+}
+
+.hero-grid {
+  display: grid;
+  /* Grid divide el hero en columnas: texto a un lado y tarjeta/foto al otro. */
+  grid-template-columns: 1.15fr 0.85fr;
+  /*
+    fr reparte el espacio disponible.
+    La primera columna ocupa un poco mas que la segunda.
+  */
+  gap: 2rem;
+  /* Separacion entre columnas. */
+  align-items: center;
+  /* Centra verticalmente el contenido dentro de la grilla. */
+}
+
+.eyebrow,
+.section-kicker,
+.project-type {
+  /* Estilo compartido para textos pequenos de categoria o introduccion. */
+  color: var(--color-primary);
+  font-weight: 900;
+  text-transform: uppercase;
+  /* Convierte el texto a mayusculas visualmente. */
+  letter-spacing: 0.08em;
+  /* Separa letras para mejorar la lectura en textos pequenos en mayuscula. */
+  font-size: 0.8rem;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+  /* Quita margen superior por defecto para controlar mejor los espaciados. */
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.08;
+  /* Hace los titulos mas compactos verticalmente. */
+  letter-spacing: -0.045em;
+  /* Ajusta el espacio entre letras en titulos grandes. */
+}
+
+h1 {
+  margin-bottom: 1rem;
+  max-width: 12ch;
+  /*
+    ch mide aproximadamente el ancho del caracter "0".
+    Limita el titulo a una longitud visual corta por linea.
+  */
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  /*
+    clamp(minimo, valor flexible, maximo) controla tamano responsive.
+    El h1 nunca baja de 2.6rem, intenta usar 7vw y no supera 5rem.
+  */
+}
+
+h1 span {
+  color: var(--color-primary);
+  /* Destaca una parte del titulo con el color principal. */
+}
+
+.hero-description {
+  max-width: 66ch;
+  /* Limita el ancho del parrafo para que sea comodo de leer. */
+  color: var(--color-muted);
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  /* Tamano de texto adaptable con minimo y maximo. */
+}
+
+.hero-actions {
+  display: flex;
+  /* Coloca los botones del hero en fila. */
+  flex-wrap: wrap;
+  /* Permite que los botones bajen a otra linea si no caben. */
+  gap: 0.8rem;
+  margin: 1.5rem 0;
+}
+
+.quick-info {
+  display: flex;
+  /* Muestra los datos rapidos como etiquetas en fila. */
+  flex-wrap: wrap;
+  /* Las etiquetas se acomodan en varias lineas en pantallas pequenas. */
+  gap: 0.75rem;
+  padding: 0;
+  margin: 1.2rem 0 0;
+  list-style: none;
+  /* Quita los puntos de la lista. */
+  color: var(--color-muted);
+}
+
+.quick-info li {
+  /* Cada li se ve como una etiqueta o chip. */
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  /* Redondeo grande para forma de pastilla. */
+  background: var(--color-surface);
+}
+
+.profile-card {
+  overflow: hidden;
+  /* Oculta cualquier parte de la imagen que se salga de los bordes redondeados. */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+  /* Da profundidad a la tarjeta principal del perfil. */
+}
+
+.profile-photo {
+  width: 100%;
+  /* La imagen ocupa todo el ancho de la tarjeta. */
+  aspect-ratio: 1;
+  /* Mantiene la imagen cuadrada. */
+  object-fit: cover;
+  /* Recorta la imagen para llenar el espacio sin deformarla. */
+}
+
+.profile-card-body {
+  padding: 1.25rem;
+  /* Espacio interno del contenido textual de la tarjeta. */
+}
+
+.profile-card-body h2 {
+  margin-bottom: 0.35rem;
+}
+
+.profile-card-body p {
+  color: var(--color-muted);
+  /* Descripciones dentro de la tarjeta con color secundario. */
+}
+
+.badge-list,
+.tag-cloud {
+  display: flex;
+  /* Acomoda insignias y etiquetas en fila. */
+  flex-wrap: wrap;
+  /* Permite que pasen a varias lineas. */
+  gap: 0.55rem;
+}
+
+.badge-list span,
+.tag-cloud span {
+  /* Cada span funciona como una etiqueta visual. */
+  display: inline-flex;
+  align-items: center;
+  /* Centra verticalmente el texto dentro de la etiqueta. */
+  min-height: 32px;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: var(--color-soft);
+  color: var(--color-primary);
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+/*
+  ================================================================
+  5. SECCIONES GENERALES Y TARJETAS
+  ================================================================
+*/
+.section-soft {
+  background: color-mix(in srgb, var(--color-soft) 45%, transparent);
+  /* Fondo suave mezclado con transparencia para distinguir secciones. */
+}
+
+.section-heading {
+  max-width: 720px;
+  /* Limita el ancho del encabezado de seccion para lectura comoda. */
+}
+
+.section-heading.centered {
+  margin-inline: auto;
+  /* Centra el bloque cuando tambien tiene la clase centered. */
+  text-align: center;
+  /* Centra el texto de titulo y parrafo. */
+  margin-bottom: 2rem;
+}
+
+.section-heading h2 {
+  margin-bottom: 0.85rem;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  /* Titulo de seccion responsive con minimo y maximo. */
+}
+
+.section-heading p {
+  color: var(--color-muted);
+  font-size: 1.05rem;
+}
+
+.two-columns {
+  display: grid;
+  /* Crea una grilla de dos columnas para secciones con texto y contenido lateral. */
+  grid-template-columns: 0.85fr 1.15fr;
+  /* La segunda columna queda ligeramente mas ancha. */
+  gap: 2rem;
+  align-items: start;
+  /* Alinea los elementos al inicio vertical de cada columna. */
+}
+
+.card,
+.skill-card,
+.tools-card,
+.education-card,
+.contact-form {
+  /* Estilo base compartido por varias tarjetas y el formulario. */
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  /* Sombra moderada para separar cada tarjeta del fondo. */
+}
+
+.card p,
+.skill-card p,
+.education-card p {
+  color: var(--color-muted);
+}
+
+.check-list {
+  padding-left: 1.2rem;
+  /* Deja espacio para los marcadores de lista. */
+  color: var(--color-muted);
+}
+
+.check-list li {
+  margin-bottom: 0.45rem;
+  /* Separa cada item de la lista. */
+}
+
+/*
+  ================================================================
+  6. HABILIDADES
+  ================================================================
+*/
+.skills-grid {
+  display: grid;
+  /* Organiza las tarjetas de habilidades en una grilla. */
+  grid-template-columns: repeat(4, 1fr);
+  /*
+    repeat(4, 1fr) crea 4 columnas iguales.
+    Cada columna usa una fraccion del espacio disponible.
+  */
+  gap: 1rem;
+  /* Espacio entre tarjetas de habilidades. */
+}
+
+.skill-header {
+  display: flex;
+  /* Coloca el nombre de la habilidad y el porcentaje en una fila. */
+  align-items: center;
+  justify-content: space-between;
+  /* Deja el titulo a la izquierda y el porcentaje a la derecha. */
+  gap: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.skill-header h3 {
+  margin: 0;
+  /* Quita margenes del titulo para alinearlo mejor con el porcentaje. */
+  font-size: 1.1rem;
+}
+
+.skill-header span {
+  font-weight: 900;
+  color: var(--color-primary);
+  /* Resalta el porcentaje de la habilidad. */
+}
+
+.skill-bar {
+  height: 10px;
+  /* Altura de la barra de progreso. */
+  overflow: hidden;
+  /* Oculta el relleno si supera los bordes redondeados. */
+  border-radius: 999px;
+  /* Hace la barra completamente redondeada. */
+  background: var(--color-soft);
+  /* Fondo de la barra, representa el total disponible. */
+  margin-bottom: 0.9rem;
+}
+
+.skill-bar span {
+  display: block;
+  /* Convierte el span en bloque para poder darle ancho y alto. */
+  width: var(--level);
+  /*
+    --level es una variable CSS definida normalmente en el HTML de cada barra.
+    Ejemplo: style="--level: 80%" hace que el relleno mida 80%.
+  */
+  height: 100%;
+  /* El relleno ocupa toda la altura de la barra. */
+  border-radius: inherit;
+  /* Hereda el redondeo de .skill-bar. */
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  /* Degradado horizontal para mostrar el progreso. */
+}
+
+.tools-card {
+  margin-top: 1rem;
+  /* Separa la tarjeta de herramientas del contenido anterior. */
+}
+
+/*
+  ================================================================
+  7. PROYECTOS
+  ================================================================
+*/
+.project-grid {
+  display: grid;
+  /* Organiza las tarjetas de proyectos en columnas. */
+  grid-template-columns: repeat(3, 1fr);
+  /* Tres columnas iguales en escritorio. */
+  gap: 1rem;
+}
+
+.project-card {
+  overflow: hidden;
+  /* Mantiene imagen y contenido dentro de los bordes redondeados. */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  /* Da profundidad a cada proyecto. */
+}
+
+.project-card img {
+  width: 100%;
+  /* La imagen ocupa el ancho completo de la tarjeta. */
+  aspect-ratio: 16 / 10;
+  /* Mantiene proporcion horizontal parecida a una miniatura. */
+  object-fit: cover;
+  /* Recorta sin deformar para llenar el area disponible. */
+}
+
+.project-body {
+  padding: 1.15rem;
+  /* Espacio interno del texto de cada proyecto. */
+}
+
+.project-body h3 {
+  margin-bottom: 0.6rem;
+  /* Separa titulo y descripcion. */
+}
+
+.project-body p {
+  color: var(--color-muted);
+  /* Usa color secundario para descripciones de proyectos. */
+}
+
+.project-links {
+  display: flex;
+  /* Coloca los enlaces del proyecto en fila. */
+  gap: 1rem;
+  /* Separacion entre enlaces. */
+  margin-top: 1rem;
+  font-weight: 850;
+  /* Hace los enlaces mas visibles. */
+}
+
+/*
+  ================================================================
+  8. EXPERIENCIA / TIMELINE
+  ================================================================
+*/
+.timeline {
+  position: relative;
+  /* Permite posicionar elementos internos si luego se agregan marcas absolutas. */
+  display: grid;
+  /* La linea de tiempo se apila como una grilla vertical. */
+  gap: 1rem;
+  /* Espacio entre elementos de experiencia. */
+}
+
+.timeline-item {
+  position: relative;
+  /* Base para posibles decoraciones internas posicionadas. */
+  padding: 1.2rem 1.2rem 1.2rem 1.5rem;
+  /* Deja mas espacio a la izquierda por el borde de color. */
+  border-left: 4px solid var(--color-primary);
+  /* Linea lateral que comunica visualmente la idea de timeline. */
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.timeline-date {
+  display: inline-flex;
+  /* Permite tratar la fecha como etiqueta en linea con propiedades flex. */
+  margin-bottom: 0.5rem;
+  color: var(--color-primary);
+  font-weight: 900;
+  /* Resalta la fecha dentro de cada experiencia. */
+}
+
+.timeline-item p {
+  color: var(--color-muted);
+  /* Texto descriptivo de la experiencia con color secundario. */
+}
+
+/*
+  ================================================================
+  9. EDUCACIÓN
+  ================================================================
+*/
+.education-grid {
+  display: grid;
+  /* Organiza las tarjetas de educacion en columnas. */
+  grid-template-columns: repeat(3, 1fr);
+  /* Tres columnas iguales en pantallas amplias. */
+  gap: 1rem;
+}
+
+.education-place,
+.education-date {
+  /* Estilo compartido para institucion/lugar y fecha. */
+  margin-bottom: 0.35rem;
+  font-weight: 800;
+}
+
+.education-date {
+  color: var(--color-primary) !important;
+  /*
+    !important fuerza este color por encima de otras reglas.
+    Se usa para asegurar que la fecha destaque con el color principal.
+  */
+}
+
+/*
+  ================================================================
+  10. CONTACTO
+  ================================================================
+*/
+.contact-section {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(249, 115, 22, 0.10));
+  /* Degradado suave para diferenciar la seccion de contacto. */
+}
+
+.contact-grid {
+  display: grid;
+  /* Divide contacto en dos columnas: informacion y formulario. */
+  grid-template-columns: 0.9fr 1.1fr;
+  /* El formulario queda un poco mas ancho que la informacion. */
+  gap: 2rem;
+  align-items: start;
+  /* Alinea ambas columnas desde arriba. */
+}
+
+.contact-list {
+  margin: 1.2rem 0;
+  /* Espacio vertical para separar la lista de contacto. */
+}
+
+.contact-list p {
+  margin-bottom: 0.45rem;
+  color: var(--color-muted);
+  /* Datos de contacto con color secundario y separacion pequena. */
+}
+
+.form-group {
+  margin-bottom: 1rem;
+  /* Separa cada grupo label + campo dentro del formulario. */
+}
+
+label {
+  display: block;
+  /* Hace que la etiqueta ocupe su propia linea encima del campo. */
+  margin-bottom: 0.4rem;
+  font-weight: 850;
+  /* Resalta el nombre del campo. */
+}
+
+input,
+textarea {
+  /* Estilos compartidos para campos de una linea y campos de texto largo. */
+  width: 100%;
+  /* El campo ocupa todo el ancho disponible del formulario. */
+  padding: 0.85rem 0.95rem;
+  /* Espacio interno para que el texto no quede pegado al borde. */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  /* Hereda la tipografia del sitio para mantener consistencia. */
+}
+
+textarea {
+  resize: vertical;
+  /* Permite cambiar la altura del textarea, pero no el ancho. */
+}
+
+input:focus,
+textarea:focus {
+  /* :focus se activa cuando el usuario selecciona el campo con clic o teclado. */
+  outline: 3px solid color-mix(in srgb, var(--color-primary) 30%, transparent);
+  /* Outline visible para accesibilidad, mezclado con transparencia. */
+  border-color: var(--color-primary);
+  /* El borde cambia al color principal para indicar campo activo. */
+}
+
+.form-feedback {
+  margin: 1rem 0 0;
+  font-weight: 850;
+  color: var(--color-primary);
+  /* Mensaje que JavaScript actualiza despues de validar el formulario. */
+}
+
+/*
+  ================================================================
+  11. FOOTER
+  ================================================================
+*/
+.site-footer {
+  padding: 2rem 0;
+  /* Espaciado vertical del pie de pagina. */
+  border-top: 1px solid var(--color-border);
+  /* Separador superior del footer. */
+  background: var(--color-surface);
+  /* Fondo tipo superficie para distinguirlo del body. */
+}
+
+.footer-content {
+  display: flex;
+  /* Coloca texto y enlaces del footer en fila. */
+  align-items: center;
+  justify-content: space-between;
+  /* Distribuye elementos hacia extremos opuestos. */
+  gap: 1rem;
+  color: var(--color-muted);
+}
+
+.footer-content p {
+  margin: 0;
+  /* Elimina margen por defecto del parrafo del footer. */
+}
+
+/*
+  ================================================================
+  12. ANIMACIONES DE APARICIÓN
+  ================================================================
+  JavaScript agregará la clase .is-visible cuando el elemento entre en pantalla.
+*/
+.reveal {
+  /*
+    Estado inicial de los elementos animados.
+    JavaScript observa estos elementos y agrega .is-visible cuando entran en pantalla.
+  */
+  opacity: 0;
+  /* Inicia invisible. */
+  transform: translateY(18px);
+  /* Inicia desplazado ligeramente hacia abajo. */
+  transition: opacity 600ms ease, transform 600ms ease;
+  /* Anima suavemente opacidad y posicion durante 600ms. */
+}
+
+.reveal.is-visible {
+  /* Estado final cuando JavaScript agrega la clase is-visible. */
+  opacity: 1;
+  /* El elemento aparece. */
+  transform: translateY(0);
+  /* Regresa a su posicion natural. */
+}
+
+/*
+  ================================================================
+  13. RESPONSIVE DESIGN
+  ================================================================
+*/
+@media (max-width: 980px) {
+  /*
+    @media aplica reglas solo cuando se cumple una condicion.
+    Aqui los cambios ocurren en pantallas de 980px de ancho o menos.
+  */
+  .hero-grid,
+  .two-columns,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    /* Las grillas grandes pasan a una sola columna para evitar apretarse. */
+  }
+
+  .skills-grid,
+  .project-grid,
+  .education-grid {
+    grid-template-columns: repeat(2, 1fr);
+    /* Las grillas de tarjetas bajan de 3/4 columnas a 2 columnas. */
+  }
+}
+
+@media (max-width: 760px) {
+  /* Reglas especificas para tablets pequenas y celulares. */
+  .menu-toggle {
+    display: block;
+    /* Muestra el boton hamburguesa que estaba oculto en escritorio. */
+  }
+
+  .nav-menu {
+    position: absolute;
+    /* Saca el menu del flujo normal para mostrarlo como panel flotante. */
+    left: 1rem;
+    right: 1rem;
+    /* Lo estira dejando margen lateral. */
+    top: calc(var(--header-height) + 0.5rem);
+    /* Lo ubica debajo del header usando calc(). */
+    display: none;
+    /* Por defecto el menu movil queda cerrado. */
+    flex-direction: column;
+    /* Los enlaces se apilan verticalmente. */
+    align-items: stretch;
+    /* Cada enlace puede ocupar todo el ancho del panel. */
+    padding: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .nav-menu.is-open {
+    display: flex;
+    /*
+      JavaScript agrega la clase is-open al hacer clic en el boton.
+      Esta regla muestra el menu movil.
+    */
+  }
+
+  .nav-menu a {
+    display: block;
+    /* Hace que toda la linea del enlace sea clicable. */
+    padding: 0.6rem 0;
+    /* Aumenta el area tactil de cada enlace. */
+  }
+
+  .brand-text {
+    display: none;
+    /* Oculta el texto de la marca para ahorrar espacio en pantallas pequenas. */
+  }
+}
+
+@media (max-width: 560px) {
+  /* Ajustes finales para celulares estrechos. */
+  .section {
+    padding: 3.2rem 0;
+    /* Reduce el espaciado vertical para aprovechar mejor la pantalla. */
+  }
+
+  .hero {
+    padding-top: 3.5rem;
+    /* Reduce el espacio superior del hero en movil. */
+  }
+
+  .skills-grid,
+  .project-grid,
+  .education-grid {
+    grid-template-columns: 1fr;
+    /* Las tarjetas quedan en una sola columna. */
+  }
+
+  .hero-actions,
+  .footer-content {
+    flex-direction: column;
+    /* Apila botones del hero y contenido del footer. */
+    align-items: stretch;
+    /* Estira los elementos para ocupar el ancho disponible. */
+  }
+
+  .button {
+    width: 100%;
+    /* Botones de ancho completo para que sean faciles de tocar. */
+  }
+}
+
+/*
+  ================================================================
+  14. ESTILOS PARA IMPRESIÓN
+  ================================================================
+  Cuando el usuario usa Guardar PDF o Ctrl + P, se simplifica el diseño.
+*/
+@media print {
+  /*
+    Reglas para impresion o guardar como PDF.
+    Solo se aplican cuando el navegador entra en modo imprimir.
+  */
+  .site-header,
+  .hero-actions,
+  .contact-form,
+  .site-footer,
+  .skip-link {
+    display: none !important;
+    /* Oculta elementos interactivos o innecesarios en el PDF. */
+  }
+
+  body {
+    background: #ffffff;
+    /* Fondo blanco para ahorrar tinta y mejorar legibilidad. */
+    color: #000000;
+    /* Texto negro para impresion clara. */
+  }
+
+  .section {
+    padding: 1.2rem 0;
+    /* Reduce espacios para que el contenido quepa mejor en paginas impresas. */
+  }
+
+  .card,
+  .skill-card,
+  .tools-card,
+  .education-card,
+  .project-card,
+  .timeline-item,
+  .profile-card {
+    box-shadow: none;
+    /* Quita sombras porque no aportan en impresion. */
+    border-color: #cccccc;
+    /* Usa bordes grises simples en PDF. */
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    /* Fuerza elementos animados a verse aunque JavaScript no haya activado la clase. */
+    transform: none !important;
+    /* Quita desplazamientos de animacion en impresion. */
+  }
+}

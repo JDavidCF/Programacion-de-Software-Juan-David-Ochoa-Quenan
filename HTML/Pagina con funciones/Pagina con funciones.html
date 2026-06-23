@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Programa</title>
+
+    <style>
+        body{
+            background-color: #8bceee;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        h1{
+            color: #333;
+        }
+
+        button{
+            background-color: #3692dd;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            margin: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover{
+            background-color: #3b46df;
+        }
+
+        .suma{
+            background-color: #4baaf7;
+        }
+
+        .imagen{
+            background-color: #3bdbf0;
+        }
+
+        img{
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Mi Programa</h1>
+
+<button onclick="potencia()">Potencia</button>
+<button onclick="producto()">Producto</button>
+<button onclick="suma()" class="suma">Suma</button>
+<button onclick="fecha()">Fecha</button>
+<button onclick="mostrarImagen()" class="imagen">Mostrar Imagen</button>
+<button onclick="salir()">Salir</button>
+
+
+<div id="contenedorImagen"></div>
+
+<script>
+
+function potencia(){
+    let base = prompt("Ingrese la base");
+    let exponente = prompt("Ingrese el exponente");
+
+    base = Number(base);
+    exponente = Number(exponente);
+
+    let resultado = base ** exponente;
+
+    alert("Resultado: " + resultado);
+}
+
+function producto(){
+    let num1 = prompt("Ingrese el primer número");
+    let num2 = prompt("Ingrese el segundo número");
+
+    num1 = Number(num1);
+    num2 = Number(num2);
+
+    let resultado = num1 * num2;
+
+    alert("Resultado: " + resultado);
+}
+
+function suma(){
+    let num1 = prompt("Ingrese el primer número");
+    let num2 = prompt("Ingrese el segundo número");
+
+    num1 = Number(num1);
+    num2 = Number(num2);
+
+    let resultado = num1 + num2;
+
+    alert("Resultado: " + resultado);
+}
+
+function fecha(){
+    let hoy = new Date();
+    alert("La fecha actual es: " + hoy.toLocaleDateString());
+}
+
+function mostrarImagen(){
+    let url = prompt("Pega la URL de la imagen");
+
+    if(url === "" || url === null){
+        url = "https://picsum.photos/300";
+    }
+
+    document.getElementById("contenedorImagen").innerHTML =
+        "<img src='" + url + "' style='width:300px; display:block; margin:auto;'>";
+}
+
+function salir(){
+    alert("Programa finalizado");
+}
+
+</script>
+
+</body>
+</html>

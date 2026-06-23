@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberCar 2077</title>
+
+<!-- Fuente futurista -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Orbitron', sans-serif;
+    background: radial-gradient(circle at top, #0f0c29, #000000);
+    color: #fff;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 20px;
+    font-size: 30px;
+    color: #00f7ff;
+    text-shadow: 0 0 10px #00f7ff, 0 0 20px #ff00ff;
+    border-bottom: 2px solid #00f7ff;
+}
+
+/* GALERIA */
+.galeria {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+
+.galeria img {
+    width: 220px;
+    margin: 10px;
+    border-radius: 10px;
+    border: 2px solid #ff00ff;
+    box-shadow: 0 0 15px #ff00ff;
+    transition: 0.4s;
+}
+
+.galeria img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px #00f7ff;
+}
+
+/* FORMULARIO */
+.formulario {
+    text-align: center;
+    margin: 20px;
+}
+
+input {
+    padding: 10px;
+    margin: 5px;
+    border-radius: 5px;
+    background: black;
+    color: #00f7ff;
+    border: 1px solid #00f7ff;
+    outline: none;
+}
+
+input::placeholder {
+    color: #888;
+}
+
+button {
+    padding: 10px 15px;
+    margin: 5px;
+    border-radius: 5px;
+    background: black;
+    color: #ff00ff;
+    border: 1px solid #ff00ff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff00ff;
+    color: black;
+    box-shadow: 0 0 10px #ff00ff;
+}
+
+/* RESULTADOS */
+.resultados {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.card {
+    background: rgba(0,0,0,0.8);
+    margin: 10px;
+    padding: 15px;
+    border-radius: 10px;
+    width: 250px;
+    border: 1px solid #00f7ff;
+    box-shadow: 0 0 15px #00f7ff;
+}
+
+.card h3 {
+    color: #ff00ff;
+    text-shadow: 0 0 5px #ff00ff;
+}
+</style>
+</head>
+
+<body>
+
+<header>🚗 CYBERCAR 2077</header>
+
+<!-- GALERÍA CON IMÁGENES QUE SÍ FUNCIONAN -->
+<div class="galeria">
+    <img src="https://cdn.pixabay.com/photo/2012/05/29/00/43/car-49278_1280.jpg">
+    <img src="https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=800&q=80">
+    <img src="https://cdn.pixabay.com/photo/2017/03/27/14/56/auto-2179220_1280.jpg">
+</div>
+
+<!-- FORMULARIO -->
+<div class="formulario">
+    <input type="text" id="marca" placeholder="Marca">
+    <input type="text" id="color" placeholder="Color">
+    <input type="number" id="precio" placeholder="Precio">
+    <br>
+    <button onclick="agregarAuto()">Agregar</button>
+    <button onclick="calcular()">Calcular</button>
+</div>
+
+<!-- RESULTADOS -->
+<div class="resultados" id="resultado"></div>
+
+<script>
+let autos = [];
+
+function agregarAuto() {
+    let marca = document.getElementById("marca").value;
+    let color = document.getElementById("color").value;
+    let precio = parseFloat(document.getElementById("precio").value);
+
+    if(marca && color && precio){
+        autos.push({marca, color, precio});
+        alert("Auto agregado 🚗");
+
+        document.getElementById("marca").value = "";
+        document.getElementById("color").value = "";
+        document.getElementById("precio").value = "";
+    } else {
+        alert("Completa todos los campos");
+    }
+}
+
+function calcular() {
+
+    let totalMarca = {};
+    let precioMarca = {};
+    let totalColor = {};
+    let precioColor = {};
+
+    autos.forEach(auto => {
+
+        totalMarca[auto.marca] = (totalMarca[auto.marca] || 0) + 1;
+        precioMarca[auto.marca] = (precioMarca[auto.marca] || 0) + auto.precio;
+
+        totalColor[auto.color] = (totalColor[auto.color] || 0) + 1;
+        precioColor[auto.color] = (precioColor[auto.color] || 0) + auto.precio;
+    });
+
+    let salida = "";
+
+    salida += crearCard("Autos por Marca", totalMarca);
+    salida += crearCard("Precio por Marca", precioMarca);
+    salida += crearCard("Autos por Color", totalColor);
+    salida += crearCard("Precio por Color", precioColor);
+
+    document.getElementById("resultado").innerHTML = salida;
+}
+
+function crearCard(titulo, datos){
+    let html = `<div class="card"><h3>${titulo}</h3>`;
+    for(let key in datos){
+        html += `${key}: ${datos[key]}<br>`;
+    }
+    html += `</div>`;
+    return html;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Universidad Futuro</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+<header>
+  <h1>🎓 Universidad Futuro</h1>
+  <p>Formando profesionales para el mañana</p>
+</header>
+
+<nav>
+  <a href="#">Inicio</a>
+  <a href="#carreras">Carreras</a>
+  <a href="#costos">Costos</a>
+</nav>
+
+<main>
+
+<section id="carreras">
+  <h2>Carreras Disponibles</h2>
+
+  <div class="card">
+    <h3>Ingeniería de Sistemas</h3>
+    <p>Duración: 10 semestres</p>
+  </div>
+
+  <div class="card">
+    <h3>Administración de Empresas</h3>
+    <p>Duración: 8 semestres</p>
+  </div>
+
+  <div class="card">
+    <h3>Diseño Gráfico</h3>
+    <p>Duración: 8 semestres</p>
+  </div>
+
+</section>
+
+<section id="costos">
+  <h2>Costos</h2>
+
+  <table>
+    <tr>
+      <th>Carrera</th>
+      <th>Costo por semestre</th>
+    </tr>
+
+    <tr>
+      <td>Ingeniería de Sistemas</td>
+      <td>$3.500.000</td>
+    </tr>
+
+    <tr>
+      <td>Administración</td>
+      <td>$2.800.000</td>
+    </tr>
+
+    <tr>
+      <td>Diseño Gráfico</td>
+      <td>$2.500.000</td>
+    </tr>
+  </table>
+
+</section>
+
+<section>
+  <h2>Calcular costo total</h2>
+  <input type="number" id="semestres" placeholder="Número de semestres">
+  <button onclick="calcular()">Calcular</button>
+
+  <p id="resultado"></p>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 Universidad Futuro</p>
+</footer>
+
+<script src="script/script.js"></script>
+</body>
+</html>
+
+
+
+

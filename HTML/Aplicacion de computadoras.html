@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxury Tech Store</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0d0d0d;
+    color: white;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 20px;
+    font-size: 28px;
+    background: black;
+    color: gold;
+    border-bottom: 2px solid gold;
+    letter-spacing: 2px;
+}
+
+/* GALERIA */
+.galeria {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+
+.galeria img {
+    width: 250px;
+    height: 160px;
+    object-fit: cover;
+    margin: 10px;
+    border-radius: 10px;
+    border: 1px solid gold;
+    transition: 0.3s;
+}
+
+.galeria img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px gold;
+}
+
+/* FORM */
+.formulario {
+    max-width: 400px;
+    margin: auto;
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid gold;
+    box-shadow: 0 0 10px rgba(255,215,0,0.3);
+}
+
+.formulario h3 {
+    color: gold;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    background: black;
+    border: 1px solid gold;
+    color: white;
+    border-radius: 5px;
+}
+
+button {
+    width: 48%;
+    padding: 10px;
+    margin: 5px 1%;
+    background: black;
+    border: 1px solid gold;
+    color: gold;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: gold;
+    color: black;
+}
+
+/* RESULTADO */
+.resultado {
+    max-width: 400px;
+    margin: 20px auto;
+    padding: 20px;
+    border: 1px solid gold;
+    border-radius: 10px;
+    background: #1a1a1a;
+    text-align: center;
+    font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<header>💻 LUXURY TECH STORE</header>
+
+<!-- IMÁGENES -->
+<div class="galeria">
+    <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80">
+    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80">
+    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80">
+</div>
+
+<!-- FORMULARIO -->
+<div class="formulario">
+    <h3>Agregar Producto</h3>
+    <input type="text" id="marca" placeholder="Marca">
+    <input type="number" id="cantidad" placeholder="Cantidad">
+    <input type="number" id="precio" placeholder="Precio Unitario">
+    <div>
+        <button onclick="agregar()">Agregar</button>
+        <button onclick="calcular()">Total</button>
+    </div>
+</div>
+
+<!-- RESULTADO -->
+<div class="resultado" id="resultado">
+    TOTAL FACTURA: $0
+</div>
+
+<script>
+let lista = [];
+
+function agregar(){
+    let marca = document.getElementById("marca").value;
+    let cantidad = parseInt(document.getElementById("cantidad").value);
+    let precio = parseFloat(document.getElementById("precio").value);
+
+    if(marca && cantidad && precio){
+        lista.push({marca, cantidad, precio});
+        alert("Producto agregado ✔");
+
+        document.getElementById("marca").value = "";
+        document.getElementById("cantidad").value = "";
+        document.getElementById("precio").value = "";
+    } else {
+        alert("Completa todos los datos");
+    }
+}
+
+function calcular(){
+    let total = 0;
+
+    lista.forEach(item => {
+        total += item.cantidad * item.precio;
+    });
+
+    document.getElementById("resultado").innerHTML = "TOTAL FACTURA: $" + total;
+}
+</script>
+
+</body>
+</html>

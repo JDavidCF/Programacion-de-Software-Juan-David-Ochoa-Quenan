@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestión de Salarios</title>
+
+<style>
+    body{
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #4facfe, #00f2fe);
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .container{
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        width: 350px;
+        box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+        animation: aparecer 0.6s ease;
+    }
+
+    @keyframes aparecer{
+        from{
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to{
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    h2{
+        text-align: center;
+        color: #333;
+    }
+
+    input, select{
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    input:focus, select:focus{
+        border-color: #4facfe;
+        box-shadow: 0px 0px 5px rgba(79,172,254,0.5);
+    }
+
+    button{
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        background: #4facfe;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+        margin-top: 10px;
+    }
+
+    button:hover{
+        background: #007bff;
+        transform: scale(1.05);
+    }
+
+    .resultado{
+        margin-top: 15px;
+        background: #f1f1f1;
+        padding: 10px;
+        border-radius: 10px;
+        max-height: 150px;
+        overflow-y: auto;
+        font-size: 14px;
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Registro de Empleados</h2>
+
+    <input type="text" id="nombre" placeholder="Nombre">
+    <input type="text" id="cedula" placeholder="Cédula">
+    <input type="number" id="salario" placeholder="Salario Base">
+
+    <select id="area">
+        <option value="">Selecciona área</option>
+        <option value="A">Administración</option>
+        <option value="P">Producción</option>
+        <option value="V">Ventas</option>
+        <option value="S">Soporte</option>
+    </select>
+
+    <button onclick="agregar()">Agregar</button>
+    <button onclick="finalizar()">Finalizar</button>
+
+    <div class="resultado" id="resultado"></div>
+</div>
+
+<script>
+
+let datos = "";
+
+function agregar(){
+
+    let nombre = document.getElementById("nombre").value;
+    let cedula = document.getElementById("cedula").value;
+    let salarioBase = Number(document.getElementById("salario").value);
+    let area = document.getElementById("area").value;
+
+    let salarioCorregido;
+
+    if(area == "A"){
+        salarioCorregido = salarioBase * 1.04;
+    }else if(area == "P"){
+        salarioCorregido = salarioBase * 1.05;
+    }else if(area == "V"){
+        salarioCorregido = salarioBase * 1.06;
+    }else if(area == "S"){
+        salarioCorregido = salarioBase * 1.07;
+    }else{
+        salarioCorregido = salarioBase;
+    }
+
+    datos += `
+    👤 Nombre: ${nombre}
+    🆔 Cédula: ${cedula}
+    💰 Salario corregido: ${salarioCorregido}
+    🏢 Área: ${area}
+    -------------------------
+    `;
+
+    document.getElementById("resultado").innerText = datos;
+
+
+    document.getElementById("nombre").value = "";
+    document.getElementById("cedula").value = "";
+    document.getElementById("salario").value = "";
+    document.getElementById("area").value = "";
+}
+
+function finalizar(){
+    alert("Registro finalizado ✅");
+}
+
+</script>
+
+</body>
+</html>

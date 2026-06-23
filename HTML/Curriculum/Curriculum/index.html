@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!--
+    ================================================================
+    HEAD DEL DOCUMENTO
+    ================================================================
+    El <head> contiene información que el navegador necesita para
+    interpretar correctamente la página.
+
+    Aquí se configuran:
+    - Codificación de caracteres.
+    - Responsive design.
+    - Título de la pestaña.
+    - Descripción para buscadores.
+    - Conexión con el archivo CSS externo.
+  -->
+
+  <!-- Permite usar tildes, ñ y caracteres especiales correctamente. -->
+  <meta charset="UTF-8" />
+
+  <!-- Hace que la página se adapte a celulares, tabletas y computadores. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Descripción breve de la página. Es útil para buscadores y accesibilidad. -->
+  <meta
+    name="description"
+    content="Hoja de vida digital de un aprendiz de desarrollo web. Landing page profesional con perfil, habilidades, proyectos y contacto."
+  />
+
+  <!-- Título que aparece en la pestaña del navegador. -->
+  <title>Hoja de Vida Digital | Nombre del Aprendiz</title>
+
+  <!--
+    Conexión con el archivo CSS.
+    href indica la ruta del archivo de estilos.
+    rel="stylesheet" le dice al navegador que este archivo contiene estilos CSS.
+  -->
+  <link rel="stylesheet" href="./css/styles.css"/>
+</head>
+
+<body>
+  <!--
+    ================================================================
+    BOTÓN DE ACCESIBILIDAD: SALTAR AL CONTENIDO
+    ================================================================
+    Este enlace permite que usuarios que navegan con teclado salten
+    directamente al contenido principal sin pasar por todo el menú.
+  -->
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!--
+    ================================================================
+    HEADER / ENCABEZADO
+    ================================================================
+    El header contiene la marca personal y la navegación principal.
+    Es común que el header se mantenga visible en la parte superior.
+  -->
+  <header class="site-header">
+    <!--
+      nav representa una zona de navegación.
+      aria-label describe el propósito del menú para lectores de pantalla.
+    -->
+    <nav class="navbar container" aria-label="Navegación principal">
+      <!--
+        Marca personal.
+        Puede ser el nombre del aprendiz, iniciales o un logo propio.
+      -->
+      <a href="#inicio" class="brand" aria-label="Ir al inicio">
+        <!--
+          brand-avatar muestra iniciales. El aprendiz puede cambiar "NA"
+          por sus propias iniciales, por ejemplo "JS", "MC" o "LP".
+        -->
+        <span class="brand-avatar">NA</span>
+        <span class="brand-text">Nombre Aprendiz</span>
+      </a>
+
+      <!--
+        Botón de menú móvil.
+        En pantallas pequeñas permite abrir o cerrar la navegación.
+        aria-controls indica qué elemento controla.
+        aria-expanded cambiará con JavaScript para indicar si está abierto.
+      -->
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Abrir menú de navegación"
+        aria-controls="navMenu"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!--
+        Lista de enlaces internos.
+        Cada href="#seccion" conecta con un id dentro de la misma página.
+      -->
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#perfil">Perfil</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#experiencia">Experiencia</a></li>
+        <li><a href="#educacion">Educación</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+
+      <!--
+        Botón para cambiar entre modo claro y modo oscuro.
+        JavaScript agregará o quitará una clase en el body.
+      -->
+      <button class="theme-toggle" type="button" id="themeToggle" aria-label="Cambiar tema claro u oscuro">
+        ☾
+      </button>
+    </nav>
+  </header>
+
+  <!--
+    ================================================================
+    MAIN / CONTENIDO PRINCIPAL
+    ================================================================
+    main contiene el contenido principal de la página.
+    Solo debería existir un <main> por documento.
+  -->
+  <main id="contenido-principal">
+    <!--
+      ================================================================
+      SECCIÓN HERO / INICIO
+      ================================================================
+      Esta es la primera sección visible. Debe responder rápido:
+      - Quién soy.
+      - Qué hago.
+      - Qué busco.
+      - Cómo pueden contactarme o ver mis proyectos.
+    -->
+    <section class="hero section" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <!-- Etiqueta corta para presentar el rol profesional. -->
+          <p class="eyebrow">Aprendiz SENA · Desarrollo Front-End</p>
+
+          <!-- Título principal de la página. Solo debe haber un h1. -->
+          <h1>Hola, soy <span>Juan David</span>. Construyo interfaces web claras y funcionales.</h1>
+
+          <!-- Descripción breve de la propuesta profesional. -->
+          <p class="hero-description">
+            Soy aprendiz de desarrollo web me gusta programar con HTML y espero
+            trabajar en empresas grandes 
+            y proyectos educativos.
+          </p>
+
+          <!-- Botones principales de acción. -->
+          <div class="hero-actions">
+            <a class="button primary" href="#proyectos">Ver proyectos</a>
+            <a class="button secondary" href="#contacto">Contactar</a>
+            <!--
+              Este botón ejecuta window.print() desde JavaScript.
+              Sirve para imprimir o guardar la hoja de vida como PDF desde el navegador.
+            -->
+            <button class="button ghost" type="button" id="printButton">Guardar PDF</button>
+          </div>
+
+          <!-- Datos rápidos de contacto o ubicación. -->
+          <ul class="quick-info" aria-label="Información rápida">
+            <li>📍 Ciudad, Colombia</li>
+            <li>💼 Disponible para etapa productiva</li>
+            <li>📧 correo@ejemplo.com</li>
+          </ul>
+        </div>
+
+        <!--
+          Tarjeta lateral del hero.
+          Puede incluir foto profesional, avatar o ilustración.
+        -->
+        <aside class="profile-card reveal" aria-label="Resumen profesional">
+          <!--
+            Cambia esta imagen por una foto propia.
+            Se recomienda usar una imagen cuadrada o vertical.
+            alt debe describir la imagen, no repetir solamente "foto".
+          -->
+          <img
+            src="https://placehold.co/420x420/e0e7ff/1e1b4b?text=Foto"
+            alt="Retrato profesional de Nombre Aprendiz"
+            class="profile-photo"
+          />
+
+          <div class="profile-card-body">
+            <h2>Nombre Aprendiz</h2>
+            <p>Desarrollador Front-End en formación</p>
+
+            <!-- Badges o etiquetas de tecnologías principales. -->
+            <div class="badge-list">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+              <span>UI/UX</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!--
+      ================================================================
+      SECCIÓN PERFIL PROFESIONAL
+      ================================================================
+      Aquí se resume quién es el aprendiz, sus intereses, fortalezas
+      y objetivo laboral o formativo.
+    -->
+    <section class="section" id="perfil">
+      <div class="container two-columns">
+        <div class="section-heading reveal">
+          <p class="section-kicker">Perfil</p>
+          <h2>Perfil profesional</h2>
+          <p>
+            Escribe aquí una presentación breve, honesta y orientada al sector productivo.
+            Debe explicar qué sabes hacer, qué estás aprendiendo y qué tipo de oportunidades buscas.
+          </p>
+        </div>
+
+        <div class="card reveal">
+          <h3>Sobre mí</h3>
+          <p>
+           soy una persona que le interesa mucho el tema de la programacion
+           espero poder mejorar mis capacidades en python y javascript ademas de que 
+           espero ascender dentro de una empresa.
+          </p>
+
+          <!-- Lista de fortalezas personales y profesionales. -->
+          <ul class="check-list">
+            <li>Capacidad para trabajar en equipo.</li>
+            <li>Interés por resolver problemas con tecnología.</li>
+            <li>Disposición para aprender herramientas nuevas.</li>
+            <li>Atención al detalle en interfaces y experiencia de usuario.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      ================================================================
+      SECCIÓN HABILIDADES
+      ================================================================
+      Se divide en habilidades técnicas y habilidades blandas.
+      Esto ayuda a mostrar tanto conocimientos de programación como competencias humanas.
+    -->
+    <section class="section section-soft" id="habilidades">
+      <div class="container">
+        <div class="section-heading centered reveal">
+          <p class="section-kicker">Competencias</p>
+          <h2>Habilidades técnicas y personales</h2>
+          <p>
+            Reemplaza los porcentajes y tecnologías según tu nivel real.
+            Es mejor mostrar avance honesto que exagerar conocimientos.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Habilidad técnica 1 -->
+          <article class="skill-card reveal">
+            <div class="skill-header">
+              <h3>HTML semántico</h3>
+              <span>85%</span>
+            </div>
+            <!-- La barra visual usa una variable CSS local: --level. -->
+            <div class="skill-bar" style="--level: 85%">
+              <span></span>
+            </div>
+            <p>Uso de etiquetas semánticas, estructura ordenada y accesibilidad básica.</p>
+          </article>
+
+          <!-- Habilidad técnica 2 -->
+          <article class="skill-card reveal">
+            <div class="skill-header">
+              <h3>CSS responsive</h3>
+              <span>80%</span>
+            </div>
+            <div class="skill-bar" style="--level: 80%">
+              <span></span>
+            </div>
+            <p>Diseño adaptable con Flexbox, Grid, variables CSS y media queries.</p>
+          </article>
+
+          <!-- Habilidad técnica 3 -->
+          <article class="skill-card reveal">
+            <div class="skill-header">
+              <h3>JavaScript</h3>
+              <span>65%</span>
+            </div>
+            <div class="skill-bar" style="--level: 65%">
+              <span></span>
+            </div>
+            <p>Manipulación del DOM, eventos, funciones, arreglos y lógica básica.</p>
+          </article>
+
+          <!-- Habilidad técnica 4 -->
+          <article class="skill-card reveal">
+            <div class="skill-header">
+              <h3>UI/UX básico</h3>
+              <span>70%</span>
+            </div>
+            <div class="skill-bar" style="--level: 70%">
+              <span></span>
+            </div>
+            <p>Diseño centrado en el usuario, jerarquía visual, color y legibilidad.</p>
+          </article>
+        </div>
+
+        <!-- Lista de herramientas conocidas. -->
+        <div class="tools-card reveal">
+          <h3>Herramientas y tecnologías</h3>
+          <div class="tag-cloud">
+            <span>Visual Studio Code</span>
+            <span>Git</span>
+            <span>GitHub</span>
+            <span>Figma</span>
+            <span>Canva</span>
+            <span>Bootstrap</span>
+            <span>Node.js básico</span>
+            <span>Scrum básico</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      ================================================================
+      SECCIÓN PROYECTOS
+      ================================================================
+      Esta sección es clave para una hoja de vida digital.
+      Un aprendiz puede no tener mucha experiencia laboral, pero sí puede mostrar proyectos académicos.
+    -->
+    <section class="section" id="proyectos">
+      <div class="container">
+        <div class="section-heading centered reveal">
+          <p class="section-kicker">Portafolio</p>
+          <h2>Proyectos destacados</h2>
+          <p>
+            Incluye proyectos del programa de formación, retos personales,
+            maquetas, sitios publicados o ejercicios completos.
+          </p>
+        </div>
+
+        <div class="project-grid">
+          <!-- Proyecto 1 -->
+          <article class="project-card reveal">
+            <img
+              src="https://placehold.co/640x380/dbeafe/1e3a8a?text=Proyecto+1"
+              alt="Vista previa del proyecto de landing page empresarial"
+            />
+            <div class="project-body">
+              <p class="project-type">Landing page</p>
+              <h3>Sitio web para emprendimiento local</h3>
+              <p>
+                Página responsive creada con HTML, CSS y JavaScript para presentar servicios,
+                beneficios, galería y formulario de contacto.
+              </p>
+              <div class="project-links">
+                <a href="#" target="_blank" rel="noopener noreferrer">Ver demo</a>
+                <a href="#" target="_blank" rel="noopener noreferrer">Código</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Proyecto 2 -->
+          <article class="project-card reveal">
+            <img
+              src="https://placehold.co/640x380/fef3c7/92400e?text=Proyecto+2"
+              alt="Vista previa del proyecto de aplicación de tareas"
+            />
+            <div class="project-body">
+              <p class="project-type">Aplicación web</p>
+              <h3>Gestor de tareas académico</h3>
+              <p>
+                Aplicación básica para crear, marcar y eliminar tareas usando eventos,
+                arreglos y manipulación del DOM con JavaScript.
+              </p>
+              <div class="project-links">
+                <a href="#" target="_blank" rel="noopener noreferrer">Ver demo</a>
+                <a href="#" target="_blank" rel="noopener noreferrer">Código</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Proyecto 3 -->
+          <article class="project-card reveal">
+            <img
+              src="https://placehold.co/640x380/dcfce7/166534?text=Proyecto+3"
+              alt="Vista previa del proyecto de portafolio personal"
+            />
+            <div class="project-body">
+              <p class="project-type">Portafolio</p>
+              <h3>Hoja de vida digital</h3>
+              <p>
+                Plantilla personal para presentar perfil, habilidades, proyectos,
+                formación académica y canales de contacto profesional.
+              </p>
+              <div class="project-links">
+                <a href="#" target="_blank" rel="noopener noreferrer">Ver demo</a>
+                <a href="#" target="_blank" rel="noopener noreferrer">Código</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      ================================================================
+      SECCIÓN EXPERIENCIA
+      ================================================================
+      Si el aprendiz no tiene experiencia laboral, puede incluir:
+      - Prácticas.
+      - Proyectos formativos.
+      - Voluntariados.
+      - Apoyo técnico.
+      - Roles dentro de equipos de formación.
+    -->
+    <section class="section section-soft" id="experiencia">
+      <div class="container two-columns">
+        <div class="section-heading reveal">
+          <p class="section-kicker">Trayectoria</p>
+          <h2>Experiencia y participación</h2>
+          <p>
+            He creado proyectos propios y trabajo bien en equipo 
+            me gusta mucho programar con python y javascript
+          </p>
+        </div>
+
+        <div class="timeline reveal">
+          <!-- Elemento de línea de tiempo 1 -->
+          <article class="timeline-item">
+            <span class="timeline-date">2025 · Actualidad</span>
+            <h3>Aprendiz de desarrollo web</h3>
+            <p>
+              Desarrollo de interfaces web, maquetación responsive, ejercicios con JavaScript
+              y participación en proyectos formativos orientados a soluciones digitales.
+            </p>
+          </article>
+
+          <!-- Elemento de línea de tiempo 2 -->
+          <article class="timeline-item">
+            <span class="timeline-date">2024</span>
+            <h3>Proyecto académico colaborativo</h3>
+            <p>
+              Participación en equipo para crear una página informativa, definiendo estructura,
+              estilos, contenido y pruebas básicas de visualización en diferentes dispositivos.
+            </p>
+          </article>
+
+          <!-- Elemento de línea de tiempo 3 -->
+          <article class="timeline-item">
+            <span class="timeline-date">2023</span>
+            <h3>Soporte o experiencia relacionada</h3>
+            <p>
+              Espacio para describir atención al cliente, digitación, ventas, soporte básico,
+              emprendimiento familiar u otra experiencia que aporte al perfil profesional.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      ================================================================
+      SECCIÓN EDUCACIÓN
+      ================================================================
+      Presenta formación académica, programa SENA, cursos complementarios
+      y certificaciones relevantes.
+    -->
+    <section class="section" id="educacion">
+      <div class="container">
+        <div class="section-heading centered reveal">
+          <p class="section-kicker">Formación</p>
+          <h2>Educación y certificaciones</h2>
+          <p>
+            Agrega tu programa de formación, institución, fechas y cursos complementarios.
+          </p>
+        </div>
+
+        <div class="education-grid">
+          <article class="education-card reveal">
+            <h3>Programa de formación SENA</h3>
+            <p class="education-place">Centro de formación · Regional</p>
+            <p class="education-date">2024 - 2025</p>
+            <p>
+              Formación en desarrollo web, bases de programación, diseño de interfaces,
+              bases de datos y construcción de soluciones digitales.
+            </p>
+          </article>
+
+          <article class="education-card reveal">
+            <h3>Curso complementario</h3>
+            <p class="education-place">Plataforma o institución</p>
+            <p class="education-date">2025</p>
+            <p>
+              Curso sobre HTML, CSS, JavaScript, Git, accesibilidad, diseño UX u otra competencia relevante.
+            </p>
+          </article>
+
+          <article class="education-card reveal">
+            <h3>Bachiller académico o técnico</h3>
+            <p class="education-place">Institución educativa</p>
+            <p class="education-date">Año de finalización</p>
+            <p>
+              Incluye énfasis, reconocimientos, participación en proyectos o habilidades relacionadas.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      ================================================================
+      SECCIÓN CONTACTO
+      ================================================================
+      Facilita que una empresa, instructor o reclutador contacte al aprendiz.
+      Esta plantilla no envía correos reales porque no tiene backend.
+      El formulario es demostrativo.
+    -->
+    <section class="section contact-section" id="contacto">
+      <div class="container contact-grid">
+        <div class="section-heading reveal">
+          <p class="section-kicker">Contacto</p>
+          <h2>Hablemos de oportunidades</h2>
+          <p>
+            Puedes adaptar esta sección para etapa productiva, prácticas,
+            proyectos freelance, colaboración académica o contacto profesional.
+          </p>
+
+          <!-- Datos de contacto directos. -->
+          <div class="contact-list">
+            <p><strong>Email:</strong> <span id="emailText">correo@ejemplo.com</span></p>
+            <p><strong>Teléfono:</strong> +57 300 000 0000</p>
+            <p><strong>Ciudad:</strong> Ciudad, Colombia</p>
+            <p><strong>LinkedIn:</strong> linkedin.com/in/usuario</p>
+            <p><strong>GitHub:</strong> github.com/usuario</p>
+          </div>
+
+          <!-- Botón que copia el correo al portapapeles usando JavaScript. -->
+          <button class="button primary" type="button" id="copyEmailButton">
+            Copiar correo
+          </button>
+        </div>
+
+        <!-- Formulario visual de contacto. -->
+        <form class="contact-form reveal" id="contactForm">
+          <div class="form-group">
+            <label for="name">Nombre</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Nombre de quien contacta"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Correo electrónico</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="empresa@correo.com"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Mensaje</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              placeholder="Escribe el mensaje aquí..."
+              required
+            ></textarea>
+          </div>
+
+          <button class="button secondary" type="submit">Enviar mensaje</button>
+
+          <!-- Aquí JavaScript mostrará mensajes de validación o confirmación. -->
+          <p class="form-feedback" id="formFeedback" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!--
+    ================================================================
+    FOOTER / PIE DE PÁGINA
+    ================================================================
+    Cierra el sitio con derechos, autoría o mensaje institucional.
+  -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>
+        Hoja de vida digital creada como plantilla educativa ·
+        <span id="currentYear"></span>
+      </p>
+      <a href="#inicio">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <!--
+    Conexión con JavaScript.
+    Se coloca antes de cerrar body para que el HTML ya esté cargado
+    cuando el script intente seleccionar elementos.
+  -->
+  <script src="./script/script.js"></script>
+</body>
+</html>
