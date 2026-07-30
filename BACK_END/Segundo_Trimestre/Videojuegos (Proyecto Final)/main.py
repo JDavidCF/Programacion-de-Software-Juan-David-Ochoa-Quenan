@@ -1,0 +1,3 @@
+from controllers.controlador_videojuegos import controladorVideojuegos
+
+controladorVideojuegos()
