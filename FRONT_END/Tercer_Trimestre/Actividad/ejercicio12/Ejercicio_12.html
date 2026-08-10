@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="es">
+ <!--                 EJERCICIO 12
+ Centro de Biotecnologia Agropecuaria
+ SubSede: Facatativa
+ Ficha: 3465088      
+ Aprendiz: Juan David Ochoa Quenan
+ Etiquetas Body: <h1> (titulo), <table> (tabla), <caption> (titulo descriptivo a tabla), <tr> (fila), <th> (columna), <br> (salto de linea), <img src> (imagen/ruta), <p> (parrafo), <a href> (ruta)
+ Navegador: Microsoft Edge, Google Chrome
+ Fecha: 31/7/2026
+ Objetivo: Reconocer etiquetas basicas para la realizacion de una pagina web -->
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="../bootstrap/css/bootstrap.min.css">
+        <title>Ejercicio 12</title>
+    </head>
+
+    <body>
+
+        <h1>Comparativa de reproductores MP3</h1>
+
+        <table>
+
+            <caption>
+                Tabla comparativa de las características técnicas de los reproductores MP3
+            </caption>
+
+            <tr>
+
+                <th scope="col">
+
+                    Reproductor mini
+                    <br>
+                    <img src="img/reproductormp3.png"
+                    alt="Imagen del reproductor MP3 pequeño de color blanco"
+                    style="width: 100px;height: 100px;">
+                    <br>
+                    <img src="img/reproductormp3negro.png"
+                    alt="Imagen del reproductor MP3 pequeño de color negro"
+                    style="width: 100px;height: 100px;">
+
+                </th>
+
+                <th scope="col" colspan="3">
+
+                    Reproductor estándar
+                    <br>
+                    <img src="img/reproductormp3estandar.png"
+                    alt="Imagen del reproductor MP3 grande de color blanco"
+                    style="width: 100px;height: 100px;">
+                    <br>
+                    <img src="img/reproductorpequeñoestandarnegro.png"
+                    alt="Imagen del reproductor MP3 grande de color negro"
+                    style="width: 100px;height: 100px;">
+
+                </th>
+            </tr>
+
+            <tr>
+                <th scope="row" abbr="Capacidad">Capacidad de almacenamiento</th>
+                <td>4 GB <br>(1.000 canciones)</td>
+                <td>8 GB <br>(2.000 canciones)</td>
+                <td>16 GB <br>(4.000 canciones)</td>
+            </tr>
+
+            <tr>
+                <th scope="row" abbr="Colores disponibles">Colores</th>
+
+                <td>
+                    <img src="img/blanco.png" alt="Color blanco" style="width: 100px;height: 100px;">
+                    <br>
+                    <img src="img/negro.png" alt="Color negro" style="width: 100px;height: 100px;">
+                </td>
+
+                <td>
+                    <img src="img/verde.png" alt="Color verde" style="width: 100px;height: 100px;">
+                </td>
+
+                <td>
+                    <img src="img/azul.png" alt="Color azul" style="width: 100px;height: 100px;">
+                    <img src="img/negro.png"  alt="Color negro" style="width: 100px;height: 100px;">
+                </td>
+            </tr>
+
+            <tr>
+                <th scope="row" abbr="Tamaño de pantalla">Pantalla</th>
+                <td colspan="2">LCD de 3 cm (diagonal) con retroiluminación</td>
+                <td>LCD de 6 cm (diagonal) con retroiluminación</td>
+            </tr>
+
+            <tr>
+                <th rowspan="2" scope="row" abbr="Tiempo de carga">
+                    Tiempo de carga
+                </th>
+
+                <td rowspan="2" colspan="2">
+                    Unas 3 horas
+                </td>
+
+                <td>Unas 4 horas</td>
+            </tr>
+
+            <tr>
+                <td>Unas 2 horas para alcanzar el 80% de la capacidad</td>
+            </tr>
+
+        </table>
+
+        <p><a href="../Pagina_Principal/proyectos.html" title="Pagina principal de los ejercicios" rel="index">Regresa 
+            a la pagina inicial</a>
+        </p>
+
+        <script src="../bootstrap/js/bootstrap.min.js"></script>
+    </body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+ <!--                 EJERCICIO 15
+ Centro de Biotecnologia Agropecuaria
+ SubSede: Facatativa
+ Ficha: 3465088      
+ Aprendiz: Juan David Ochoa Quenan
+ Etiquetas Body: <p> (parrafos), <h1> (titulo), <form> (controles interactivos), <fieldset> (organizar grupo en campos), <legend> (titulo para entrega de campos), <br> (salto de linea), <input> (ingresar datos por teclado), <textarea> (campo de texto multilinea), <select> (seleccion)
+ Navegador: Microsoft Edge, Google Chrome
+ Fecha: 31/7/2026
+ Objetivo: Reconocer etiquetas basicas para la realizacion de una pagina web -->
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="../bootstrap/css/bootstrap.min.css">
+        <title>Ejercicio 15</title>
+    </head>
+
+    <body>
+
+       <h1>Información sobre el producto</h1>
+        
+        <form action="/php/insertarsubasta.php" method="post" enctype="multipart/form-data">
+
+            <fieldset>
+                <legend>Datos básicos</legend>
+                <label for="nombre">Nombre</label><br>
+                <input type="text" name="nombre" id="nombre" size="50" maxlength="250">
+                <br>
+                <label for="descripcion">Descripción</label><br>
+                <textarea name="descripcion" id="descripcion" cols="40" rows="5"></textarea>
+                <br>
+                Foto <input type="file" name="foto">
+                <br>
+                <input name="contador" type="checkbox" value="si"> Añadir contador de visitas
+
+            </fieldset>
+
+            <fieldset>
+
+                <legend>Datos económicos</legend>
+                <label for="precio">Precio</label>
+                <input type="text" size="5" id="precio" name="precio"> &euro;
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                <label for="impuestos">Impuestos</label>
+                <select id="impuestos" name="impuestos">
+                <option value="4">4%</option>
+                <option value="7">7%</option>
+                <option value="16">16%</option>
+                <option value="25">25%</option>
+
+                </select>
+                <br>
+                <label>Promoción</label> <br>
+                <input type="radio" name="promocion" value="ninguno" checked="checked"> Ninguno <br>
+                <input type="radio" name="promocion" value="portes"> Transporte gratuito <br>
+                <input type="radio" name="promocion" value="descuento"> Descuento 5%
+
+            </fieldset>
+
+            <p><a href="../Pagina_Principal/proyectos.html" title="Pagina principal de los ejercicios" rel="index">Regresa 
+                a la pagina inicial</a>
+            </p>
+
+            <script src="../bootstrap/js/bootstrap.min.js"></script>
+        </form>
+    </body>
+</html>
