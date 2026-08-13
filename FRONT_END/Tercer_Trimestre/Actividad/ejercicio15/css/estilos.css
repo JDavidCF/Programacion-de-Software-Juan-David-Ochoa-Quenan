@@ -1,0 +1,138 @@
+/* Fondo */
+body {
+    background: linear-gradient(to bottom, #0f0f0f, #000000);
+    color: #e6d3a3;
+    font-family: "Georgia", "Times New Roman", serif;
+    margin: 40px;
+}
+
+/* Título */
+h1 {
+    text-align: center;
+    font-size: 38px;
+    color: #d4af37;
+    margin-bottom: 30px;
+}
+
+/* Formulario */
+form {
+    max-width: 700px;
+    margin: auto;
+}
+
+/* Cajas (fieldset) */
+fieldset {
+    border: 2px solid #5c4b1c;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    background-color: rgba(255,255,255,0.03);
+}
+
+/* Título de sección */
+legend {
+    color: #ffd700;
+    font-size: 20px;
+    padding: 0 10px;
+}
+
+/* Labels */
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+/* Inputs y textarea */
+input[type="text"],
+textarea,
+select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #5c4b1c;
+    border-radius: 5px;
+    background-color: #1a1a1a;
+    color: #e6d3a3;
+}
+
+/* Textarea */
+textarea {
+    resize: none;
+}
+
+/* Radios y checkbox */
+input[type="radio"],
+input[type="checkbox"] {
+    margin-right: 5px;
+}
+
+/* Alinear precio e impuestos */
+#precio {
+    width: 80px;
+    display: inline-block;
+}
+
+#impuestos {
+    width: auto;
+    display: inline-block;
+    margin-left: 10px;
+}
+
+/* Espaciado */
+select, input, textarea {
+    margin-bottom: 10px;
+}
+
+/* Quitar br */
+form br {
+    display: none;
+}
+
+/* Enlace */
+a {
+    display: inline-block;
+    margin-top: 20px;
+    color: #d4af37;
+    text-decoration: none;
+    border: 1px solid #d4af37;
+    padding: 10px 18px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+/* Hover enlace */
+a:hover {
+    background-color: #d4af37;
+    color: #000;
+}
+
+/* Hover inputs */
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #ffd700;
+    box-shadow: 0 0 5px #ffd700;
+}
+
+/* Marco elegante */
+body::before {
+    content: "";
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 2px solid #5c4b1c;
+    pointer-events: none;
+}
+
+/* Luz suave */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255,215,0,0.05), transparent 70%);
+    pointer-events: none;
+}

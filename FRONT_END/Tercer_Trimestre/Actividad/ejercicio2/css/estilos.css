@@ -1,0 +1,84 @@
+/* Fondo oscuro con toque espacial */
+body {
+    background: radial-gradient(circle at top, #1a1a1a, #000000);
+    color: #e6d3a3;
+    font-family: "Georgia", "Times New Roman", serif;
+    margin: 40px;
+}
+
+/* Título principal */
+h1 {
+    text-align: center;
+    font-size: 42px;
+    color: #d4af37;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 5px black;
+}
+
+/* Párrafos */
+p {
+    font-size: 18px;
+    line-height: 1.7;
+    text-align: justify;
+    margin-bottom: 20px;
+}
+
+/* Primera letra estilo libro antiguo */
+p::first-letter {
+    font-size: 28px;
+    font-weight: bold;
+    color: #d4af37;
+}
+
+/* Negritas */
+strong {
+    color: #ffd700;
+}
+
+/* Cursiva */
+em {
+    color: #c0a060;
+}
+
+/* Enlace estilo botón elegante */
+a {
+    display: inline-block;
+    margin-top: 20px;
+    color: #d4af37;
+    text-decoration: none;
+    border: 1px solid #d4af37;
+    padding: 10px 18px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+/* Hover del enlace */
+a:hover {
+    background-color: #d4af37;
+    color: #000;
+    box-shadow: 0 0 10px #d4af37;
+}
+
+/* Marco elegante tipo antiguo */
+body::before {
+    content: "";
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 2px solid #5c4b1c;
+    pointer-events: none;
+}
+
+/* Efecto suave de “luz” */
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle, rgba(255,215,0,0.05), transparent 70%);
+    pointer-events: none;
+}

@@ -1,0 +1,105 @@
+/* Fondo general */
+body {
+    background: linear-gradient(to bottom, #121212, #000000);
+    color: #e6d3a3;
+    font-family: "Georgia", "Times New Roman", serif;
+    margin: 40px;
+}
+
+/* Título */
+h1 {
+    text-align: center;
+    font-size: 40px;
+    color: #d4af37;
+    margin-bottom: 30px;
+}
+
+/* Quitar estilos por defecto */
+ul, ol {
+    list-style: none;
+    padding-left: 0;
+}
+
+/* Elementos principales */
+ul > li {
+    margin: 15px 0;
+    font-size: 18px;
+}
+
+/* Submenú */
+ul ul, ul ol, ul dl {
+    margin-top: 10px;
+    margin-left: 20px;
+    padding-left: 15px;
+    border-left: 2px solid #5c4b1c;
+}
+
+/* Lista ordenada (Artículos) */
+ol li {
+    margin: 5px 0;
+    padding-left: 5px;
+    color: #ffd700;
+}
+
+/* Lista de definiciones (Contacto) */
+dt {
+    margin-top: 10px;
+    font-style: italic;
+    color: #c0a060;
+}
+
+dd {
+    margin-left: 15px;
+    margin-bottom: 5px;
+    color: #e6d3a3;
+}
+
+/* Enlaces */
+a {
+    text-decoration: none;
+    color: #d4af37;
+    padding: 6px 10px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+/* Hover */
+a:hover {
+    background-color: #d4af37;
+    color: #000;
+    box-shadow: 0 0 8px #d4af37;
+}
+
+/* Resaltar textos importantes */
+strong {
+    color: #ffd700;
+}
+
+/* Botón regresar */
+p a {
+    display: inline-block;
+    margin-top: 30px;
+    border: 1px solid #d4af37;
+    padding: 10px 18px;
+}
+
+/* Marco elegante */
+body::before {
+    content: "";
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 2px solid #5c4b1c;
+    pointer-events: none;
+}
+
+/* Luz suave */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255,215,0,0.05), transparent 70%);
+    pointer-events: none;
+}

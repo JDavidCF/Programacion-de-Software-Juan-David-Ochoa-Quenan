@@ -1,0 +1,84 @@
+/* Fondo general */
+body {
+    background: linear-gradient(to bottom, #121212, #000000);
+    color: #e6d3a3;
+    font-family: "Georgia", "Times New Roman", serif;
+    margin: 40px;
+}
+
+/* Título */
+h1 {
+    text-align: center;
+    font-size: 40px;
+    color: #d4af37;
+    margin-bottom: 30px;
+}
+
+/* Menú principal */
+ul {
+    list-style: none; /* quitar puntos */
+    padding: 0;
+}
+
+/* Elementos del menú */
+li {
+    margin: 10px 0;
+    font-size: 18px;
+}
+
+/* Submenú */
+ul ul {
+    margin-left: 20px;
+    border-left: 2px solid #5c4b1c;
+    padding-left: 15px;
+}
+
+/* Enlaces */
+a {
+    text-decoration: none;
+    color: #d4af37;
+    padding: 6px 10px;
+    display: inline-block;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+/* Hover (efecto al pasar el mouse) */
+a:hover {
+    background-color: #d4af37;
+    color: #000;
+    box-shadow: 0 0 8px #d4af37;
+}
+
+/* Resaltar "Noticias" */
+strong {
+    color: #ffd700;
+}
+
+/* Botón regresar */
+p a {
+    margin-top: 30px;
+    border: 1px solid #d4af37;
+    padding: 10px 18px;
+}
+
+/* Marco elegante */
+body::before {
+    content: "";
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 2px solid #5c4b1c;
+    pointer-events: none;
+}
+
+/* Luz suave */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255,215,0,0.05), transparent 70%);
+    pointer-events: none;
+}

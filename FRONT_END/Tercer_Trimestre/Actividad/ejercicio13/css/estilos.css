@@ -1,0 +1,113 @@
+/* Fondo */
+body {
+    background: linear-gradient(to bottom, #0f0f0f, #000000);
+    color: #e6d3a3;
+    font-family: "Georgia", "Times New Roman", serif;
+    margin: 40px;
+}
+
+/* Título */
+h1 {
+    text-align: center;
+    font-size: 38px;
+    color: #d4af37;
+    margin-bottom: 30px;
+}
+
+/* Formulario */
+form {
+    max-width: 500px;
+    margin: auto;
+    background-color: rgba(255,255,255,0.03);
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #5c4b1c;
+}
+
+/* Inputs */
+input[type="text"],
+input[type="password"],
+input[type="file"] {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #5c4b1c;
+    border-radius: 5px;
+    background-color: #1a1a1a;
+    color: #e6d3a3;
+}
+
+/* Radio y checkbox */
+input[type="radio"],
+input[type="checkbox"] {
+    margin-right: 5px;
+}
+
+/* Botones */
+input[type="submit"],
+input[type="reset"] {
+    margin-top: 15px;
+    padding: 10px 15px;
+    border: 1px solid #d4af37;
+    background-color: transparent;
+    color: #d4af37;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Hover botones */
+input[type="submit"]:hover,
+input[type="reset"]:hover {
+    background-color: #d4af37;
+    color: #000;
+}
+
+/* Separación de texto */
+form br {
+    display: none; /* ocultamos los br para mejorar diseño */
+}
+
+/* Etiquetas (texto antes del input) */
+form {
+    line-height: 1.8;
+}
+
+/* Enlace */
+a {
+    display: inline-block;
+    margin-top: 20px;
+    color: #d4af37;
+    text-decoration: none;
+    border: 1px solid #d4af37;
+    padding: 10px 18px;
+    border-radius: 6px;
+}
+
+/* Hover enlace */
+a:hover {
+    background-color: #d4af37;
+    color: #000;
+}
+
+/* Marco elegante */
+body::before {
+    content: "";
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 2px solid #5c4b1c;
+    pointer-events: none;
+}
+
+/* Luz suave */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255,215,0,0.05), transparent 70%);
+    pointer-events: none;
+}

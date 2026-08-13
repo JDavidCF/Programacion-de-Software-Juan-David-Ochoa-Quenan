@@ -1,0 +1,89 @@
+/* Fondo oscuro elegante */
+body {
+    background: linear-gradient(to bottom, #0f0f0f, #000000);
+    color: #e6d3a3;
+    font-family: "Georgia", "Times New Roman", serif;
+    margin: 40px;
+}
+
+/* Títulos */
+h1 {
+    text-align: center;
+    font-size: 42px;
+    color: #d4af37;
+    margin-bottom: 30px;
+}
+
+h2, h3 {
+    color: #ffd700;
+    margin-top: 25px;
+}
+
+/* Párrafos */
+p {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* Imágenes */
+img {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 10px;
+    border: 2px solid #d4af37;
+    display: block;
+    margin: 15px auto;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efecto hover en imágenes */
+img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #d4af37;
+}
+
+/* Enlaces */
+a {
+    text-decoration: none;
+    color: #d4af37;
+    border: 1px solid #d4af37;
+    padding: 8px 15px;
+    border-radius: 5px;
+    display: inline-block;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+/* Hover enlaces */
+a:hover {
+    background-color: #d4af37;
+    color: #000;
+}
+
+/* Primer link (Google) más pequeño */
+p:first-of-type a {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* Marco elegante */
+body::before {
+    content: "";
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 2px solid #5c4b1c;
+    pointer-events: none;
+}
+
+/* Luz suave */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255,215,0,0.05), transparent 70%);
+    pointer-events: none;
+}

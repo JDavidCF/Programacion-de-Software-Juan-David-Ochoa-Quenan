@@ -1,0 +1,134 @@
+/* Fondo general */
+body {
+    background: linear-gradient(to bottom, #0f0f0f, #000000);
+    color: #e6d3a3;
+    font-family: "Georgia", "Times New Roman", serif;
+    margin: 40px;
+}
+
+/* Título principal */
+h1 {
+    text-align: center;
+    font-size: 42px;
+    color: #d4af37;
+    margin-bottom: 30px;
+}
+
+/* Tabla */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 20px; /* separa filas tipo tarjetas */
+}
+
+/* Título de la tabla */
+caption {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #ffd700;
+}
+
+/* Filas como tarjetas */
+tr {
+    background-color: rgba(255,255,255,0.03);
+    border-radius: 10px;
+}
+
+/* Celdas */
+td, th {
+    padding: 15px;
+    vertical-align: middle;
+}
+
+/* Encabezados */
+th {
+    color: #ffd700;
+    text-align: left;
+}
+
+/* Imágenes */
+img {
+    width: 150px;
+    border-radius: 10px;
+    border: 2px solid #d4af37;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Hover imagen */
+img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #d4af37;
+}
+
+/* Título del producto */
+h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+h2 a {
+    color: #ffd700;
+    text-decoration: none;
+}
+
+h2 a:hover {
+    text-decoration: underline;
+}
+
+/* Botón comprar */
+p a {
+    background-color: transparent;
+    border: 1px solid #d4af37;
+    color: #d4af37;
+    padding: 6px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-right: 10px;
+    transition: 0.3s;
+}
+
+p a:hover {
+    background-color: #d4af37;
+    color: #000;
+}
+
+/* Precio antiguo tachado */
+del {
+    color: #888;
+    margin-right: 10px;
+}
+
+/* Precio actual */
+strong {
+    color: #00ff99;
+    font-size: 18px;
+}
+
+/* Botón regresar */
+p:last-of-type a {
+    display: inline-block;
+    margin-top: 30px;
+    border: 1px solid #d4af37;
+    padding: 10px 18px;
+}
+
+/* Marco elegante */
+body::before {
+    content: "";
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 2px solid #5c4b1c;
+    pointer-events: none;
+}
+
+/* Luz suave */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255,215,0,0.05), transparent 70%);
+    pointer-events: none;
+}

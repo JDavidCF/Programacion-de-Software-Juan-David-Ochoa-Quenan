@@ -1,0 +1,118 @@
+/* Fondo */
+body {
+    background: linear-gradient(to bottom, #0f0f0f, #000000);
+    color: #e6d3a3;
+    font-family: "Georgia", "Times New Roman", serif;
+    margin: 40px;
+}
+
+/* Título */
+h1 {
+    text-align: center;
+    font-size: 38px;
+    color: #d4af37;
+    margin-bottom: 30px;
+}
+
+/* Formulario */
+form {
+    max-width: 600px;
+    margin: auto;
+}
+
+/* Fieldset (caja del formulario) */
+fieldset {
+    border: 2px solid #5c4b1c;
+    border-radius: 10px;
+    padding: 20px;
+    background-color: rgba(255,255,255,0.03);
+}
+
+/* Título del fieldset */
+legend {
+    color: #ffd700;
+    font-size: 20px;
+    padding: 0 10px;
+}
+
+/* Labels */
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* Inputs */
+input[type="text"] {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #5c4b1c;
+    border-radius: 5px;
+    background-color: #1a1a1a;
+    color: #e6d3a3;
+}
+
+/* Select */
+select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #5c4b1c;
+    border-radius: 5px;
+    background-color: #1a1a1a;
+    color: #e6d3a3;
+}
+
+/* Select múltiple */
+select[multiple] {
+    height: 120px;
+}
+
+/* Separación de texto */
+form br {
+    display: none;
+}
+
+/* Espaciado */
+select, input {
+    margin-bottom: 10px;
+}
+
+/* Enlace */
+a {
+    display: inline-block;
+    margin-top: 20px;
+    color: #d4af37;
+    text-decoration: none;
+    border: 1px solid #d4af37;
+    padding: 10px 18px;
+    border-radius: 6px;
+}
+
+/* Hover enlace */
+a:hover {
+    background-color: #d4af37;
+    color: #000;
+}
+
+/* Marco elegante */
+body::before {
+    content: "";
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 2px solid #5c4b1c;
+    pointer-events: none;
+}
+
+/* Luz suave */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255,215,0,0.05), transparent 70%);
+    pointer-events: none;
+}

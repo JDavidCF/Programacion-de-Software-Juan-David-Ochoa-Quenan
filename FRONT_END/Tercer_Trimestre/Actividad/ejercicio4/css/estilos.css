@@ -1,0 +1,74 @@
+/* Fondo oscuro profundo */
+body {
+    background: radial-gradient(circle at top, #0d0d0d, #000000);
+    color: #e6d3a3;
+    font-family: "Georgia", "Times New Roman", serif;
+    margin: 40px;
+}
+
+/* Título */
+h1 {
+    text-align: center;
+    font-size: 40px;
+    color: #d4af37;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 6px black;
+}
+
+/* Estilo del <pre> (la "tabla") */
+pre {
+    background-color: #111;
+    color: #00ffcc; /* verde tipo consola */
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #d4af37;
+    font-family: "Courier New", monospace;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: auto;
+}
+
+/* Efecto leve al pasar el mouse */
+pre:hover {
+    box-shadow: 0 0 10px #00ffcc;
+}
+
+/* Enlace estilo botón elegante */
+a {
+    display: inline-block;
+    margin-top: 25px;
+    color: #d4af37;
+    text-decoration: none;
+    border: 1px solid #d4af37;
+    padding: 10px 18px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+/* Hover del enlace */
+a:hover {
+    background-color: #d4af37;
+    color: #000;
+    box-shadow: 0 0 10px #d4af37;
+}
+
+/* Marco tipo documento antiguo */
+body::before {
+    content: "";
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 2px solid #5c4b1c;
+    pointer-events: none;
+}
+
+/* Luz suave ambiental */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255,215,0,0.05), transparent 70%);
+    pointer-events: none;
+}
